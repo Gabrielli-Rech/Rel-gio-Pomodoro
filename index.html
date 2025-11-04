@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio Pomodoro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="pomodoro-container">
+        <h1>Relógio Pomodoro </h1>
+        <br>
+        <br>
+
+        <div class="timer-container">
+            <div class="progress-ring-container">
+                <svg class="progress-ring" width="320" height="320">
+                    <circle class="progress-ring-bg" cx="160" cy="160" r="150" />
+                    <circle class="progress-ring-circle" cx="160" cy="160" r="150" stroke-dasharray="942"
+                        stroke-dashoffset="0" />
+                    <circle class="progress-inner-circle" cx="160" cy="160" r="130" />
+                </svg>
+            </div>
+            <div id="timer">
+                <span id="minutos">25</span>:<span id="segundos">00</span>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <div id="status">Pressione "Iniciar" para começar seu foco!</div>
+
+        <div class="stats">
+            <div id="cycle-count">Ciclo: 0/4</div>
+            <div id="next-session">Próximo: Pausa Curta</div>
+        </div>
+
+        <div class="botoes-container icon-buttons">
+            <button id="start-stop">
+                <span class="button-icon">⏵</span>
+                <span class="button-text">Iniciar</span>
+            </button>
+            <button id="reset">
+                <span class="button-icon">↺</span>
+                <span class="button-text">Resetar</span>
+            </button>
+            <button id="settings">
+                <span class="button-icon">⚙️</span>
+                <span class="button-text">Configurações</span>
+            </button>
+        </div>
+
+        <div class="settings-panel" id="settings-panel">
+            <h3>Configurações do Pomodoro</h3>
+            <div class="setting-item">
+                <label for="focus-time">Tempo de Foco (minutos):</label>
+                <input type="number" id="focus-time" min="1" max="60" value="25">
+            </div>
+            <div class="setting-item">
+                <label for="short-break">Pausa Curta (minutos):</label>
+                <input type="number" id="short-break" min="1" max="30" value="5">
+            </div>
+            <div class="setting-item">
+                <label for="long-break">Pausa Longa (minutos):</label>
+                <input type="number" id="long-break" min="1" max="60" value="15">
+            </div>
+            <div class="setting-item">
+                <label for="cycles">Ciclos até Pausa Longa:</label>
+                <input type="number" id="cycles" min="1" max="10" value="4">
+            </div>
+            <button id="save-settings" class="btn-save">Salvar Configurações</button>
+        </div>
+    </div>
+
+    <script src="js/settings.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
